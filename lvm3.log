@@ -1,0 +1,347 @@
+Script started on 2026-11-30 19:00:49+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="111" LINES="41"]
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lsblk
+[?2004lNAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0  9.9G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0  1.8G  0 part /boot
+└─sda3                      8:3    0  8.2G  0 part 
+  └─ubuntu--vg-ubuntu--lv 252:0    0  8.2G  0 lvm  /
+sdb                         8:16   0   10G  0 disk 
+sdc                         8:32   0    2G  0 disk 
+sdd                         8:48   0    1G  0 disk 
+sde                         8:64   0    1G  0 disk 
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# df -h /
+[?2004lFilesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  8.0G  3.8G  3.8G  50% /
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mpvcreate /dev/sdb[27mpvcreate /dev/sdb
+[?2004l  Physical volume "/dev/sdb" successfully created.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mpvcreate /dev/sdb[27m[1Ppvcreate /dev/sd[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kvgcreate vg_root /dev/sdb
+[?2004l  Volume group "vg_root" successfully created
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# ;v[K[Klc[Kvcreate -n lv_root -l +1-[K00%FREE /dev/vgg[K_root
+[?2004l  Logical volume "lv_root" created.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lvs
+[?2004l  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao----  <8.19g                                                    
+  lv_root   vg_root   -wi-a----- <10.00g                                                    
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# mkfs.ext4 /dev/vg_root/lv_root 
+[?2004lmke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 2620416 4k blocks and 655360 inodes
+Filesystem UUID: 8dee89dd-08bb-4fc5-99e3-e7475d472b1b
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632
+
+Allocating group tables:  0/80     done                            
+Writing inode tables:  0/80     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/80     done
+
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lsblk
+[?2004lNAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0  9.9G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0  1.8G  0 part /boot
+└─sda3                      8:3    0  8.2G  0 part 
+  └─ubuntu--vg-ubuntu--lv 252:0    0  8.2G  0 lvm  /
+sdb                         8:16   0   10G  0 disk 
+└─vg_root-lv_root         252:1    0   10G  0 lvm  
+sdc                         8:32   0    2G  0 disk 
+sdd                         8:48   0    1G  0 disk 
+sde                         8:64   0    1G  0 disk 
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# df -g[Kh
+[?2004lFilesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              197M  764K  197M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  8.0G  3.8G  3.8G  50% /
+tmpfs                              984M     0  984M   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          1.7G  104M  1.5G   7% /boot
+tmpfs                              197M   12K  197M   1% /run/user/1000
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# mount /dev/vg_root//[Klv_root /mnt
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# l[Kmount /dev/vg_root/lv_root /mnt[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdf -h[K
+[?2004lFilesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              197M  764K  197M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv  8.0G  3.8G  3.8G  50% /
+tmpfs                              984M     0  984M   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/sda2                          1.7G  104M  1.5G   7% /boot
+tmpfs                              197M   12K  197M   1% /run/user/1000
+/dev/mapper/vg_root-lv_root        9.8G   24K  9.3G   1% /mnt
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# rsync -axHa[Ka[KAX / /mne[Kt/
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# ls /mnt/
+[?2004l[0m[01;36mbin[0m                [01;34mcdrom[0m  [01;34mhome[0m               [01;36mlib64[0m       [01;34mmnt[0m   [01;34mroot[0m  [01;34msbin.usr-is-merged[0m  swap.img  [01;34musr[0m
+[01;34mbin.usr-is-merged[0m  [01;34mdev[0m    [01;36mlib[0m                [01;34mlost+found[0m  [01;34mopt[0m   [01;34mrun[0m   [01;34msnap[0m                [01;34msys[0m       [01;34mvar[0m
+[01;34mboot[0m               [01;34metc[0m    [01;34mlib.usr-is-merged[0m  [01;34mmedia[0m       [01;34mproc[0m  [01;36msbin[0m  [01;34msrv[0m                 [30;42mtmp[0m
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# ll /mnt/
+[?2004ltotal 1565804
+drwxr-xr-x 23 root root       4096 Nov 24 17:35 [0m[01;34m.[0m/
+drwxr-xr-x 23 root root       4096 Nov 24 17:35 [01;34m..[0m/
+lrwxrwxrwx  1 root root          7 Apr 22  2024 [01;36mbin[0m -> [01;34musr/bin[0m/
+drwxr-xr-x  2 root root       4096 Feb 26  2024 [01;34mbin.usr-is-merged[0m/
+drwxr-xr-x  2 root root       4096 Nov 24 17:38 [01;34mboot[0m/
+dr-xr-xr-x  2 root root       4096 Aug  5  2025 [01;34mcdrom[0m/
+drwxr-xr-x  2 root root       4096 Nov 30 19:02 [01;34mdev[0m/
+drwxr-xr-x 85 root root       4096 Nov 24 17:45 [01;34metc[0m/
+drwxr-xr-x  3 root root       4096 Nov 24 17:45 [01;34mhome[0m/
+lrwxrwxrwx  1 root root          7 Apr 22  2024 [01;36mlib[0m -> [01;34musr/lib[0m/
+drwxr-xr-x  2 root root       4096 Feb 26  2024 [01;34mlib.usr-is-merged[0m/
+lrwxrwxrwx  1 root root          9 Apr 22  2024 [01;36mlib64[0m -> [01;34musr/lib64[0m/
+drwx------  2 root root      16384 Nov 24 17:32 [01;34mlost+found[0m/
+drwxr-xr-x  2 root root       4096 Aug  5  2025 [01;34mmedia[0m/
+drwxr-xr-x  2 root root       4096 Nov 30 19:02 [01;34mmnt[0m/
+drwxr-xr-x  2 root root       4096 Aug  5  2025 [01;34mopt[0m/
+dr-xr-xr-x  2 root root       4096 Nov 30 18:58 [01;34mproc[0m/
+drwx------  4 root root       4096 Nov 30 19:00 [01;34mroot[0m/
+drwxr-xr-x  2 root root       4096 Nov 30 18:59 [01;34mrun[0m/
+lrwxrwxrwx  1 root root          8 Apr 22  2024 [01;36msbin[0m -> [01;34musr/sbin[0m/
+drwxr-xr-x  2 root root       4096 Dec 11  2024 [01;34msbin.usr-is-merged[0m/
+drwxr-xr-x  2 root root       4096 Nov 24 17:45 [01;34msnap[0m/
+drwxr-xr-x  2 root root       4096 Aug  5  2025 [01;34msrv[0m/
+-rw-------  1 root root 1603272704 Nov 24 17:35 swap.img
+dr-xr-xr-x  2 root root       4096 Nov 30 18:58 [01;34msys[0m/
+drwxrwxrwt 10 root root       4096 Nov 30 18:59 [30;42mtmp[0m/
+drwxr-xr-x 12 root root       4096 Aug  5  2025 [01;34musr[0m/
+drwxr-xr-x 13 root root       4096 Nov 24 17:45 [01;34mvar[0m/
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [?2004l
+exit
+
+Script done on 2026-11-30 19:07:55+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-11-30 19:08:16+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="111" LINES="41"]
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# chroot /mnt/
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; don[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mgrub-mkconfig -o /boot/grub/grub.cfg[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgrub-mkconfig -o /boot/grub/grub.cfg
+[A
+[?2004lSourcing file `/etc/default/grub'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.8.0-151-generic
+Found initrd image: /boot/initrd.img-6.8.0-151-generic
+Warning: os-prober will not be executed to detect other bootable partitions.
+Systems on them will not be added to the GRUB boot configuration.
+Check GRUB_DISABLE_OS_PROBER documentation entry.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# update-initramfs -u
+[?2004lupdate-initramfs: Generating /boot/initrd.img-6.8.0-151-generic
+
+
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# 
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# 
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [?2004l
+exit
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# chroot /mnt/for i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cll /mnt/[Ks[C[C[C[C[C[C[12@rsync -axHAX /[C[C[C[C[C[Cdf -h[Kmount /dev/vg_root/lv_root /mnt[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdf -h[Kmount /dev/vg_root/lv_root /mnt[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cdf -h[Krsync -axHAX / /mnt/[12Pls[C[C[C[C[C[Cl[C[C[C[C[C[Cfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cchroot /mnt/[K[K[?2004l
+exit
+
+Script done on 2026-11-30 19:09:43+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-11-30 19:22:21+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="111" LINES="41"]
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lsblk 
+[?2004lNAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0  9.9G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0  1.8G  0 part /boot
+└─sda3                      8:3    0  8.2G  0 part 
+  └─ubuntu--vg-ubuntu--lv 252:1    0  8.2G  0 lvm  
+sdb                         8:16   0   10G  0 disk 
+└─vg_root-lv_root         252:0    0   10G  0 lvm  /
+sdc                         8:32   0    2G  0 disk 
+sdd                         8:48   0    1G  0 disk 
+sde                         8:64   0    1G  0 disk 
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lvremove /dev/ubuntu-vg/ubuntu-lv 
+[?2004lDo you really want to remove and DISCARD active logical volume ubuntu-vg/ubuntu-lv? [y/n]: y
+  Logical volume "ubuntu-lv" successfully removed.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7msudo mkdir -p /mnt/ubuntu_disk[27m
+[7msudo mount /dev/mapper/ubuntu--vg-ubuntu--lv /mnt/ubuntu_disk[27m
+[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csudo mkdir -p /mnt/ubuntu_disk
+sudo mount /dev/mapper/ubuntu--vg-ubuntu--lv /mnt/ubuntu_disk
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mlvcreate -n ubuntu-vg/ubuntu-lv -L 6G /dev/ubuntu-vg[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Clvcreate -n ubuntu-vg/ubuntu-lv -L 6G /dev/ubuntu-vg
+[A
+[?2004lWARNING: ext4 signature detected on /dev/ubuntu-vg/ubuntu-lv at offset 1080. Wipe it? [y/n]: y
+  Wiping ext4 signature on /dev/ubuntu-vg/ubuntu-lv.
+  Logical volume "ubuntu-lv" created.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mmkfs.ext4 /dev/ubuntu-vg/ubuntu-lv[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmkfs.ext4 /dev/ubuntu-vg/ubuntu-lv
+[A
+[?2004lmke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 1572864 4k blocks and 393216 inodes
+Filesystem UUID: 188ca11a-d3b7-46cd-9d0b-bdc0f08e39ee
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736
+
+Allocating group tables:  0/48     done                            
+Writing inode tables:  0/48     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/48     done
+
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mmount /dev/ubuntu-vg/ubuntu-lv /mnt[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmount /dev/ubuntu-vg/ubuntu-lv /mnt
+[A
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# rsync /a[K[K-axHAX / /mnt/
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [?2004l
+exit
+
+Script done on 2026-11-30 19:31:19+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-11-30 19:35:26+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="111" LINES="41"]
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor i in /proc/ /sys/ /dev/ /run/ /boot/; do mount --bind $i /mnt/$i; done
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mchroot /mnt/[27mchroot /mnt/
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mgrub-mkconfig -o /boot/grub/grub.cfg[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgrub-mkconfig -o /boot/grub/grub.cfg
+[?2004lSourcing file `/etc/default/grub'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.8.0-151-generic
+Found initrd image: /boot/initrd.img-6.8.0-151-generic
+Warning: os-prober will not be executed to detect other bootable partitions.
+Systems on them will not be added to the GRUB boot configuration.
+Check GRUB_DISABLE_OS_PROBER documentation entry.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mupdate-initramfs -u[27mupdate-initramfs -u
+[?2004lupdate-initramfs: Generating /boot/initrd.img-6.8.0-151-generic
+W: Couldn't identify type of root file system for fsck hook
+
+
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# 
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# 
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mpvcreate /dev/sdd /dev/sde[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cpvcreate /dev/sdd /dev/sde
+[?2004l  Physical volume "/dev/sdd" successfully created.
+  Physical volume "/dev/sde" successfully created.
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mvgcreate vg_var /dev/sdd /dev/sde[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cvgcreate vg_var /dev/sdd /dev/sde
+[?2004l  Volume group "vg_var" successfully created
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mlvcreate -L 950M -m1 -n lv_var vg_var[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Clvcreate -L 950M -m1 -n lv_var vg_var
+[?2004l  Rounding up size to full physical extent 952.00 MiB
+  Logical volume "lv_var" created.
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mmkfs.ext4 /dev/vg_var/lv_var[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmkfs.ext4 /dev/vg_var/lv_var
+[?2004lmke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 243712 4k blocks and 60928 inodes
+Filesystem UUID: 633cdb88-7060-4f2f-8062-a2f8147f6147
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mmount /dev/vg_var/lv_var /mnt[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmount /dev/vg_var/lv_var /mnt
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mcp -aR /var/* /mnt/[27mcp -aR /var/* /mnt/
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mmkdir /tmp/oldvar[27mmkdir /tmp/oldvar
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mmv /var/* /tmp/oldvar[27mmv /var/* /tmp/oldvar
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [7mecho "`blkid | grep var: | awk '{print $2}'` /var ext4 defaults 0 0" >> /etc/fstab[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cecho "`blkid | grep var: | awk '{print $2}'` /var ext4 defaults 0 0" >> /etc/fstab
+[?2004l[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# cart[K[Kt /etc/fstab 
+[?2004l# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/ubuntu-vg/ubuntu-lv during curtin installation
+/dev/disk/by-id/dm-uuid-LVM-o141UObD3AyupE0HJPDbzUMm6Umtkk60MT2u9qKKzjzw4wr79dJ2sWOCcWtJgJaJ / ext4 defaults 0 1
+# /boot was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/51993cab-510c-4d9d-be0c-a5d83b61c862 /boot ext4 defaults 0 1
+/swap.img	none	swap	sw	0	0
+UUID="633cdb88-7060-4f2f-8062-a2f8147f6147" /var ext4 defaults 0 0
+[?2004h]0;root@ubuntu24serv: /root@ubuntu24serv:/# [?2004l
+exit
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [?2004l
+exit
+
+Script done on 2026-11-30 19:37:39+00:00 [COMMAND_EXIT_CODE="0"]
+Script started on 2026-11-30 19:42:51+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="111" LINES="41"]
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mlvremove /dev/vg_root/lv_root[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Clvremove /dev/vg_root/lv_root
+[?2004lDo you really want to remove and DISCARD active logical volume vg_root/lv_root? [y/n]: y
+  Logical volume "lv_root" successfully removed.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mvgremove /dev/vg_root[27mvgremove /dev/vg_root
+[?2004l  Volume group "vg_root" successfully removed
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mpvremove /dev/sdb[27mpvremove /dev/sdb
+[?2004l  Labels on physical volume "/dev/sdb" successfully wiped.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lsblk 
+[?2004lNAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                         8:0    0  9.9G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0  1.8G  0 part /boot
+└─sda3                      8:3    0  8.2G  0 part 
+  └─ubuntu--vg-ubuntu--lv 252:6    0    6G  0 lvm  /
+sdb                         8:16   0   10G  0 disk 
+sdc                         8:32   0    2G  0 disk 
+sdd                         8:48   0    1G  0 disk 
+├─vg_var-lv_var_rmeta_0   252:1    0    4M  0 lvm  
+│ └─vg_var-lv_var         252:5    0  952M  0 lvm  /var
+└─vg_var-lv_var_rimage_0  252:2    0  952M  0 lvm  
+  └─vg_var-lv_var         252:5    0  952M  0 lvm  /var
+sde                         8:64   0    1G  0 disk 
+├─vg_var-lv_var_rmeta_1   252:3    0    4M  0 lvm  
+│ └─vg_var-lv_var         252:5    0  952M  0 lvm  /var
+└─vg_var-lv_var_rimage_1  252:4    0  952M  0 lvm  
+  └─vg_var-lv_var         252:5    0  952M  0 lvm  /var
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lvs
+[?2004l  LV        VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  ubuntu-lv ubuntu-vg -wi-ao----   6.00g                                                    
+  lv_var    vg_var    rwi-aor--- 952.00m                                    100.00          
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# vgs
+[?2004l  VG        #PV #LV #SN Attr   VSize  VFree  
+  ubuntu-vg   1   1   0 wz--n- <8.19g  <2.19g
+  vg_var      2   1   0 wz--n-  1.99g 128.00m
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# 
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mlvcreate -n LogVol_Home -L 2G /dev/ubuntu-vg[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Clvcreate -n LogVol_Home -L 2G /dev/ubuntu-vg
+[?2004l  Logical volume "LogVol_Home" created.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mmkfs.ext4 /dev/ubuntu-vg/LogVol_Home[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmkfs.ext4 /dev/ubuntu-vg/LogVol_Home
+[?2004lmke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 524288 4k blocks and 131072 inodes
+Filesystem UUID: dbb3477f-01d4-48f2-bc0b-2f7dc3fc7a2f
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/16     done                            
+Writing inode tables:  0/16     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/16     done
+
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mmount /dev/ubuntu-vg/LogVol_Home /mnt/[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmount /dev/ubuntu-vg/LogVol_Home /mnt/
+[?2004lmount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lsblk
+[?2004lNAME                       MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                          8:0    0  9.9G  0 disk 
+├─sda1                       8:1    0    1M  0 part 
+├─sda2                       8:2    0  1.8G  0 part /boot
+└─sda3                       8:3    0  8.2G  0 part 
+  ├─ubuntu--vg-LogVol_Home 252:0    0    2G  0 lvm  /mnt
+  └─ubuntu--vg-ubuntu--lv  252:6    0    6G  0 lvm  /
+sdb                          8:16   0   10G  0 disk 
+sdc                          8:32   0    2G  0 disk 
+sdd                          8:48   0    1G  0 disk 
+├─vg_var-lv_var_rmeta_0    252:1    0    4M  0 lvm  
+│ └─vg_var-lv_var          252:5    0  952M  0 lvm  /var
+└─vg_var-lv_var_rimage_0   252:2    0  952M  0 lvm  
+  └─vg_var-lv_var          252:5    0  952M  0 lvm  /var
+sde                          8:64   0    1G  0 disk 
+├─vg_var-lv_var_rmeta_1    252:3    0    4M  0 lvm  
+│ └─vg_var-lv_var          252:5    0  952M  0 lvm  /var
+└─vg_var-lv_var_rimage_1   252:4    0  952M  0 lvm  
+  └─vg_var-lv_var          252:5    0  952M  0 lvm  /var
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# lvs
+[?2004l  LV          VG        Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  LogVol_Home ubuntu-vg -wi-ao----   2.00g                                                    
+  ubuntu-lv   ubuntu-vg -wi-ao----   6.00g                                                    
+  lv_var      vg_var    rwi-aor--- 952.00m                                    100.00          
+[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [7mcp -aR /home/* /mnt/[27mcp -aR /home/* /mnt/
+[?2004l[?2004h]0;root@ubuntu24serv: ~root@ubuntu24serv:~# [?2004l
+exit
+
+Script done on 2026-11-30 19:46:26+00:00 [COMMAND_EXIT_CODE="0"]
